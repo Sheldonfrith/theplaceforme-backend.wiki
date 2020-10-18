@@ -136,11 +136,66 @@ The idea is that client interfaces will use this data to create an input form wh
 
 ### Get List of Allowed Missing Data Handler Methods
 '/missing-data-handler-methods' GET request
-#### Request
+#### Request:
 Simple GET request.
-#### Response
+#### Response:
+##### Type:
 JSON Body
+##### Format:
+A simple list containing string elements `["","",""...]`. Each string is the name of a missing data handler method.
+##### Notes:
+Pass the desired string from this in the '/scores' POST request to tell the server how to handle countries with missing data
+Available options (as of this edit); countries with missing data get scores according to...
+* 'average': average score of all the countries that DID have data
+* 'median': middle-most score of all countcountries that DID have data
+* 'mostFrequent': most frequently occuring score from all the countries that DID have data (if there is a tie the median of the tied scores is used)
+* 'worseThanPercentage': score will be worse than X percent of all the countries that DID have data, where X is a value you choose (pass to '/scores' GET as missingDataHandlerInput)
+* 'betterThanPercentage': score will be better than X percent of all the countries that DID have data, where X is a value you choose (pass to '/scores' GET as missingDataHandlerInput)
+* 'specificScore': score will be X where X is a value you choose (pass to 'scores' GET as missingDataHandlerInput)
+* 'specificValue': score will be calculated using default method as if the countries with missing data DID have data and it was equal to X where X is a value you choose (pass to 'scores' GET as missingDataHandlerInput)
+
 
 
 ### Send Input Data and Get Country Scores Based on that Input
 '/scores' POST request
+#### Request:
+##### Type:
+POST with JSON Body
+##### Format:
+JSON array containing object elements `[{},{},{}...]`. Each object element corresponds with a dataset in the database.
+Each dataset object has this format:
+```
+{
+        'id': required |integer // the id of the dataset
+        'weight': required | integer // the weight this dataset should be given in the final ranking, if this is set to zero the dataset will be ignored
+        'idealValue': currently(required | number) future( required if customScoreFunction null | number or boolean) 
+//^^ the value (within the min_value and max_value range for the dataset's data) that you prefer most, countries will be ranked by how closely their value for this dataset
+        'customScoreFunction': (not supported yet, don't include or set to null) 
+// Eventually you can input a custom function that accepts a single input which is the dataset value for a single country, your function should use that value to calculate a score for the country that is between the min and max possible scores (0-10000 currently)
+        'missingDataHandlerMethod': required | string // must be one of the methods listed by the 
+    '/missing-data-handler-methods' GET endpoint, tells the server how to calculate scores for countries
+    with null data on a per-dataset basis (see info for that endpoint for details on each method)
+        'missingDataHandlerInput': required only if the chosen 'missingDataHandlerMethod' requires it, used to allow more complex missingDataHandlerMethods
+}
+```
+##### Notes: 
+Send this endpoint your dataset value preferences, using metadata from '/datasets' GET, and it will respond with the scores and rankings for all countries based on the 'idealValue's or 'customScoreFunction's, and 'missingDataHandlerMethods' you provide.
+
+#### Response:
+##### Type:
+JSON Body
+##### Format:
+JSON Object with all keys corresponding to country 'alpha_three_code's (all countries included) `{'abc':{},'def':{}...}`. Each key points to an object with the following format:
+```
+{
+        'primary_name': string // the full readable name of the country
+        'totalScore': integer // the total score of the country, minimum score is 0, max is 10000 x the number of datasets with weights >0
+        'rank': integer // the rank of this country relative to all other country's. rank 1 being the closest match to the input data given, etc.
+        'scoreBreakdown': object {
+               <DATASET'S ID AS STRING KEY>: integer // score for that dataset, min 0 max 10000
+    only includes datasets with weights greater than 0
+        }
+}
+```
+##### Notes:
+This ^ is the whole point of the API right here... Have fun!
