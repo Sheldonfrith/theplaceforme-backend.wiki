@@ -8,6 +8,26 @@ All api request endpoints need to be prefixed with prefixed with 'https://thepla
 
 ### Get Master List of Countries
 '/countries' GET request
+#### Request
+Simple GET request.
+#### Response
+##### Type:
+JSON
+##### Format:
+List of objects `[{},{},{}...]`  each object in the list corresponding to a country
+Country object format: 
+
+```
+{
+        "id": integer 
+        "updated_at": timestamp // last time this country's metadata was updated
+        "alpha_three_code" => string // iso 3166, 3 characters, lower case, example for United States = 'usa'
+        "alpha_two_code" => string // iso 3166, 2 characters, lower case, example for United States = 'us'
+        "numeric_code" => integer // iso 3166, 3 digits, example for United States = 840
+        "primary_name" => string // full English name of country (see Methodology for how 'primary_name's were chosen)
+}
+```
+
 
 ### Get Master List of Allowed Categories
 '/categories' GET request
