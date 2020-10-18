@@ -9,11 +9,13 @@ This API is based around a base geo-political unit called a "country". All data/
 All widely accepted sovereign states are countries as well as any dependent or disputed states who's local governments are autonomous from any other government excepting in matters of foreign policy/national defense. Autonomy from other governments primarily determined by whether residents/businesses in the local state have to pay taxes to any other government and whether the local government is able to control 90% of immigration without interference from any other government.
 
 #### Example Edge-Cases:
-Western Sahara:
+
+##### Western Sahara
 NOT A COUNTRY
 Why?
-Kosovo:
+##### Kosovo
 IS A COUNTRY
+
 British Virgin Islands:
 IS A Country
 Why?
