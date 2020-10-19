@@ -37,12 +37,28 @@ Higher scores represent countries that are ** better ** matches for the input ch
 
 ### Default Score Calculation
 * This is currently the only supported method. *
+#### Overview:
+The algorithm iterates through each dataset (datasets with 'weight' = 0 are excluded from all calculations) calculates the scores for each country (as described below) and saves those scores and also adds them to the total scores for each country.
+
+The per-dataset score calculation:
 #### Variables:
-* Ideal Value
-* Weight
-* Data
+* IdealValue = (chosen by API user) A single number value, within the range described by the Dataset.(min_value/max_value)
+* Weight = (chosen by API user) A single integer value, from 0 to 100. (0 weight datasets are excluded, and this calculation does not apply to them)
+* Normalization = 0-100
+* Dataset = (predetermined, not chosen by API user) A list of all countries with their respective dataset values. For example for a 'total population' dataset the Dataset would hold country names pointing to that country's total population as a number.
 
+ $onePercent = ($this->dataMagnitute*1.0)/100.0;
+ $percentSimilarity = 100.0-(abs($specificValue - $this->idealValue)*1.0)/$onePercent;
+ $weightedScore = $this->datasetWeight*$percentSimilarity;
+ return (int) $weightedScore;
 
+normalization applied only to the countries that DID have data
+with scores for all countries (calculated using above method), rank the countries in reverse order (so the country with the highest score has the highest ranking, equal to the total number of countries) multiply the ranking by 
+(((highest regular score possible (ex, 10000)/ (max rank (ex 200) ) * rank) = 100% normalized score
+regScore = 
+normScore = (maxScore/maxRank) *reverseRank;
+actual score = normScore + (norm-normMax)*((regScore-normScore)/(normMin-normMax));
+//linear interpolation
 
 ### Custom Score Calculation Function
 * Coming soon. *
