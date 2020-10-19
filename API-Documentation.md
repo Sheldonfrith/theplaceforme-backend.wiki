@@ -177,6 +177,7 @@ Each dataset object has this format:
     '/missing-data-handler-methods' GET endpoint, tells the server how to calculate scores for countries
     with null data on a per-dataset basis (see info for that endpoint for details on each method)
         'missingDataHandlerInput': required only if the chosen 'missingDataHandlerMethod' requires it, used to allow more complex missingDataHandlerMethods
+        'normalizationPercentage': required | integer | between 0-100 inclusive // used to tell the server how much normalization to apply to each dataset before calculating the scores, which helps give better results with datasets that have extreme outliers
 }
 ```
 ##### Notes: 
