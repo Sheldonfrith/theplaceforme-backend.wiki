@@ -1,4 +1,4 @@
-## Country Definition 
+# Country Definition 
 ### Or, how I chose what IS and what IS NOT a "country"...
 
 ** Please note my choices were purely motivated by making this API as useful as possible. I defined my country criteria based on what I thought would be best for the end users of the API (who I imagine are likely looking for a place to move or do business), NOT based on any ideology or belief. I  am NOT an authority/expert in on what "should" or "shouldn't" be called a "country". **
@@ -31,9 +31,9 @@ All widely accepted sovereign states are countries as well as any dependent or d
 
 # Score and Rankings Calculation
 
-First of all * Rankings * are just a country's ** score ** relative to the other countries.
+First of all *Rankings* are just a country's **score** relative to the other countries.
 
-Higher scores represent countries that are ** better ** matches for the input choices made, and lower scores are ** worse **.
+Higher scores represent countries that are **better** matches for the input choices made, and lower scores are **worse**.
 
 ### Default Score Calculation
 * This is currently the only supported method. *
@@ -42,18 +42,18 @@ The algorithm iterates through each dataset (datasets with 'weight' = 0 are excl
 
 The per-dataset score calculation:
 #### The Algorithm:
-FOR EACH COUNTRY IN THE DATASET THAT * HAS * A NON-NULL VALUE (see below for how countries with null values are handled)
+FOR EACH COUNTRY IN THE DATASET THAT *HAS* A NON-NULL VALUE (see below for how countries with null values are handled)
 with that county's data referred to as 'currentValue':
-//calculate the initial score based on the country's (currentValue) proximity to the idealValue within the range of the whole dataset
-initScore = 100-((absolute|currentValue - idealValue|)/(dataMagnitude/100));
-//use the initScore's of all countries to calculate the rank of all countries relative to each other in order to apply normalization (normalization only applied to countries WITH data)
-reverseRank = (totalNumberOfCountries)-(rank-1)
-//get the score if 100% normalization applied
-normScore = (maxScore/maxRank) *reverseRank;
-//linear interpolation based on normPercent, a value somewhere between initScore and normScore
-interpolatedScore = normScore + (normPercent-normMax)*((initScore-normScore)/(normMin-normMax));
-//apply weight
-finalScore = interpolatedScore * weight
+* //calculate the initial score based on the country's (currentValue) proximity to the idealValue within the range of the whole dataset
+* initScore = 100-((absolute|currentValue - idealValue|)/(dataMagnitude/100));
+* //use the initScore's of all countries to calculate the rank of all countries relative to each other in order to apply normalization (normalization only applied to countries WITH data)
+* reverseRank = (totalNumberOfCountries)-(rank-1)
+* //get the score if 100% normalization applied
+* normScore = (maxScore/maxRank) x reverseRank;
+* //linear interpolation based on normPercent, a value somewhere between initScore and normScore
+* interpolatedScore = normScore + (normPercent-normMax) x ((initScore-normScore)/(normMin-normMax));
+* //apply weight
+* finalScore = interpolatedScore x weight
 
 #### Variable Definitions
 * minValue = the lowest value in the dataset, belongs to a specific country, stored in the dataset metadata
