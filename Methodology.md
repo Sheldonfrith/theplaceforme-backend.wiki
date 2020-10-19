@@ -28,3 +28,23 @@ All widely accepted sovereign states are countries as well as any dependent or d
 ##### U.S. Virgin Islands
 * NOT a country *
 * Officially AND PRACTICALLY a dependent territory of the USA. The local government of the U.S. Virgin Islands do not control the taxation or immigration systems, these are determined by US federal law.
+
+# Score and Rankings Calculation
+
+First of all * Rankings * are just a country's ** score ** relative to the other countries.
+
+Higher scores represent countries that are ** better ** matches for the input choices made, and lower scores are ** worse **.
+
+### Default Score Calculation
+* This is currently the only supported method. *
+#### Variables:
+* Ideal Value
+* Weight
+* Data
+
+
+
+### Custom Score Calculation Function
+* Coming soon. *
+
+## How missing datapoints are handled
