@@ -41,24 +41,31 @@ Higher scores represent countries that are ** better ** matches for the input ch
 The algorithm iterates through each dataset (datasets with 'weight' = 0 are excluded from all calculations) calculates the scores for each country (as described below) and saves those scores and also adds them to the total scores for each country.
 
 The per-dataset score calculation:
-#### Variables:
-* IdealValue = (chosen by API user) A single number value, within the range described by the Dataset.(min_value/max_value)
-* Weight = (chosen by API user) A single integer value, from 0 to 100. (0 weight datasets are excluded, and this calculation does not apply to them)
-* Normalization = 0-100
-* Dataset = (predetermined, not chosen by API user) A list of all countries with their respective dataset values. For example for a 'total population' dataset the Dataset would hold country names pointing to that country's total population as a number.
-
- $onePercent = ($this->dataMagnitute*1.0)/100.0;
- $percentSimilarity = 100.0-(abs($specificValue - $this->idealValue)*1.0)/$onePercent;
- $weightedScore = $this->datasetWeight*$percentSimilarity;
- return (int) $weightedScore;
-
-normalization applied only to the countries that DID have data
-with scores for all countries (calculated using above method), rank the countries in reverse order (so the country with the highest score has the highest ranking, equal to the total number of countries) multiply the ranking by 
-(((highest regular score possible (ex, 10000)/ (max rank (ex 200) ) * rank) = 100% normalized score
-regScore = 
+#### The Algorithm:
+FOR EACH COUNTRY IN THE DATASET THAT * HAS * A NON-NULL VALUE (see below for how countries with null values are handled)
+with that county's data referred to as 'currentValue':
+//calculate the initial score based on the country's (currentValue) proximity to the idealValue within the range of the whole dataset
+initScore = 100-((absolute|currentValue - idealValue|)/(dataMagnitude/100));
+//use the initScore's of all countries to calculate the rank of all countries relative to each other in order to apply normalization (normalization only applied to countries WITH data)
+reverseRank = (totalNumberOfCountries)-(rank-1)
+//get the score if 100% normalization applied
 normScore = (maxScore/maxRank) *reverseRank;
-actual score = normScore + (norm-normMax)*((regScore-normScore)/(normMin-normMax));
-//linear interpolation
+//linear interpolation based on normPercent, a value somewhere between initScore and normScore
+interpolatedScore = normScore + (normPercent-normMax)*((initScore-normScore)/(normMin-normMax));
+//apply weight
+finalScore = interpolatedScore * weight
+
+#### Variable Definitions
+* minValue = the lowest value in the dataset, belongs to a specific country, stored in the dataset metadata
+* maxValue = the highest value in the dataset, belongs to a specific country, stored in the dataset metadata
+* dataMagnitude = absolute |maxValue-minValue|
+* idealValue = (chosen by API user) // A single number value, between (inclusive) minValue and maxValue
+* weight = (chosen by API user) // A single integer value, from 0 to 100 (0 weight datasets are excluded, and this calculation does not apply to them) used to allow user to increase or decrease relative importance of each dataset in the final results
+* normPercent = (chosen by API user or preset por-dataset) // a value between normMin and normMax denoting how normalized the dataset should be before score calculations, generally higher values should be used for highly-scewed datasets, and lower values or zero should be used for evenly distributed datasets
+* normMin = 0 // the minimum allowed value for normPercent
+* normMax = 100 // the maximum allowed value for normPercent
+* currentValue = the dataset value for the current country in the loop, for example the number of people in the country when working with a population dataset
+* totalNumberOfCountries = currently around 218, determined by the API (can get from '/countries' GET endpoint)
 
 ### Custom Score Calculation Function
 * Coming soon. *
