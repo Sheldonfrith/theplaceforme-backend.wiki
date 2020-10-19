@@ -130,6 +130,7 @@ JSON array with object elements `[{},{},{}...]` each object element correspondin
         'unit_description': string 
         'notes': string 
         'category': string // use to improve user experience, separate datasets
+        'distribution_map': json array // indexes correspond to %, from 0%-100% (increments of 1%), how many countries fall within that range of the total dataset range
 ```
 ##### Notes:
 The idea is that client interfaces will use this data to create an input form where users can select options for each dataset, and then will use the '/scores' POST request to give them country rankings based on their input.
