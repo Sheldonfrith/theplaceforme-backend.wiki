@@ -1,6 +1,6 @@
 The Place For Me (TPFM) public API is designed to allow you to create custom front-end implementations that utilize TPFM's datasets, as well as add more datasets to the database. Once a dataset is in the database, however, the actual data values are not accessible to the public, only the metadata necessary to use the API is exposed.
 
-All api request endpoints need to be prefixed with prefixed with 'https://theplacefor.me/api'
+All api request endpoints need to be prefixed with prefixed with 'http://api.theplacefor.me/'
 
 # Endpoints:
 
