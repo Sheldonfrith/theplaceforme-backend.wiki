@@ -149,11 +149,11 @@ Pass the desired string from this in the '/scores' POST request to tell the serv
 Available options (as of this edit); countries with missing data get scores according to...
 * 'average': average score of all the countries that DID have data
 * 'median': middle-most score of all countcountries that DID have data
-* 'mostFrequent': most frequently occuring score from all the countries that DID have data (if there is a tie the median of the tied scores is used)
-* 'worseThanPercentage': score will be worse than X percent of all the countries that DID have data, where X is a value you choose (pass to '/scores' GET as missingDataHandlerInput)
-* 'betterThanPercentage': score will be better than X percent of all the countries that DID have data, where X is a value you choose (pass to '/scores' GET as missingDataHandlerInput)
-* 'specificScore': score will be X where X is a value you choose (pass to 'scores' GET as missingDataHandlerInput)
-* 'specificValue': score will be calculated using default method as if the countries with missing data DID have data and it was equal to X where X is a value you choose (pass to 'scores' GET as missingDataHandlerInput)
+* 'mostFrequent': most frequently occuring score (mode) from all the countries that DID have data (if there is a tie the median of the tied scores is used)
+* 'worseThanPercentage': score will be worse than X percent of all the countries that DID have data, where X is a value you choose (pass X to '/scores' POST as missingDataHandlerInput)
+* 'betterThanPercentage': score will be better than X percent of all the countries that DID have data, where X is a value you choose (pass X to '/scores' POST as missingDataHandlerInput)
+* 'specificScore': score will be X where X is a value you choose (pass X to 'scores' POST as missingDataHandlerInput)
+* 'specificValue': score will be calculated using default method as if the countries with missing data DID have data and it was equal to X where X is a value you choose (pass X to 'scores' POST as missingDataHandlerInput)
 
 
 
