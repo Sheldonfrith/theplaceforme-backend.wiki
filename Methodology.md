@@ -76,6 +76,12 @@ Missing datapoints are handled **after** all the scores for the countries **with
 ### Currently supported methods: 
 (refered to as 'missingDataHandlerMethod's in the API)
 
-* "specificValue":
-* "average":
-* 
+*With all of these methods all countries that start out with no data will end up having the exact same score as each other, (the result of the method is applied to all missing data) these methods simply determine what that score will be.*
+
+* 'average': average (mean) score of all the countries that DID have data
+* 'median': middle-most score of all countries that DID have data (if there are an even number of countries with missing data then a value exactly between the two middlemost values will be used as the median
+* 'mostFrequent': (a.k.a. "mode") most frequently occuring score from all the countries that had data (if there is a tie the median of the tied scores is used, if there are an even number of tied 'mostFrequent' values then the lower of the two middlemost values is used)
+* 'worseThanPercentage': score will be worse than X percent of all the countries that had data, where X is a value you choose (pass X to '/scores' POST as "missingDataHandlerInput")
+* 'betterThanPercentage': score will be better than X percent of all the countries that had data, where X is a value you choose (pass X to '/scores' POST as "missingDataHandlerInput")
+* 'specificScore': score will be X where X is a value you choose (pass to 'scores' POST as missingDataHandlerInput)
+* 'specificValue': if this method is chosen all countries with missing data will be assigned the value X (X is chosen by the user and passed to score will be calculated using default method as if the countries with missing data DID have data and it was equal to X where X is a value you choose (pass to 'scores' POST as missingDataHandlerInput)
