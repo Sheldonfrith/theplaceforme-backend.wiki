@@ -14,26 +14,26 @@ All widely accepted sovereign states are countries as well as any dependent or d
 ** So if you notice that any of my information is wrong please let me know! I've done the best I can from online research, but I'm sure I've made many mistakes, and I will gladly correct them if pointed out to me. Thanks! **
 
 ##### Western Sahara
-* NOT a country *
+**NOT a country**
 * Government is in exile, exert no real-world governance control over the majority of the territory. So no matter what policies the Western Sahara government sets, someone looking to move there or do business there will in reality be governed by the Morocco government who actually controls the area
 
 ##### Kosovo
-* IS a country *
+**IS a country**
 * Although other countries claim the territory as their own or do not recognize the Kosovo government, a person or business can still move to the area where they will in practice be governed by the Kosovo government and no other government
 
 ##### British Virgin Islands
-* IS a country *
+**IS a country**
 * Officially a dependent territory of the United Kingdom with all citizens also being automatic citizens of the UK. However in practice residents and businesses in the BVI are subject to the laws of the locally elected government (including taxation and immigration), with the UK government being mostly symbolic heads of state, except in military matters.
 
 ##### U.S. Virgin Islands
-* NOT a country *
+**NOT a country**
 * Officially AND PRACTICALLY a dependent territory of the USA. The local government of the U.S. Virgin Islands do not control the taxation or immigration systems, these are determined by US federal law.
 
 # Score and Rankings Calculation
 
-First of all *Rankings* are just a country's **score** relative to the other countries.
+First of all **Rankings** are just a country's *score* relative to the other countries.
 
-Higher scores represent countries that are **better** matches for the input choices made, and lower scores are **worse**.
+Higher scores represent countries that are *better* matches for the input choices made, and lower scores are **worse**.
 
 ### Default Score Calculation
 * This is currently the only supported method. *
@@ -68,6 +68,14 @@ with that county's data referred to as 'currentValue':
 * totalNumberOfCountries = currently around 218, determined by the API (can get from '/countries' GET endpoint)
 
 ### Custom Score Calculation Function
-* Coming soon. *
+*Coming soon.*
 
 ## How missing datapoints are handled
+Missing datapoints are handled **after** all the scores for the countries **with** data are calculated **UNLESS** the "specificValue" method is detected. 
+
+### Currently supported methods: 
+(refered to as 'missingDataHandlerMethod's in the API)
+
+* "specificValue":
+* "average":
+* 
