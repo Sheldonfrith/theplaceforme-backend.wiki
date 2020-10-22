@@ -145,8 +145,10 @@ JSON Body
 ##### Format:
 An object where the keys are the names of all the allowed missing data handler methods and the values are objects with meta info about each method. Each meta-info object has the following format:
 ```
+{
         requiresInput: boolean //indicates whether "missingDataHandlerInput" needs to be not-null when this method is used
         description: string // short description of how the method works, it is recommended you direct your users to our methodology page for more detailed info
+}
 ```
 ##### Notes:
 Pass the desired string from this in the '/scores' POST request to tell the server how to handle countries with missing data
