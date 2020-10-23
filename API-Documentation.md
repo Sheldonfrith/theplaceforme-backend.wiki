@@ -201,9 +201,19 @@ JSON Object with all keys corresponding to country 'alpha_three_code's (all coun
         'primary_name': string // the full readable name of the country
         'totalScore': integer // the total score of the country, minimum score is 0, max is 10000 x the number of datasets with weights >0
         'rank': integer // the rank of this country relative to all other country's. rank 1 being the closest match to the input data given, etc.
+        'percentile': integer // this country's relative position among the scores (not ranks) of other countries, 100% would be the highest score, 0% would be the worst score in the set
+        'categoryBreakdown': object {
+                ...for all categories included in the calculation
+                <CATEGORY NAME AS STRING KEY>: integer // score total for that category, min=0 max=10000 x number of datasets in the category that were inculded in the calculation
+        }
         'scoreBreakdown': object {
-               <DATASET'S ID AS STRING KEY>: integer // score for that dataset, min 0 max 10000
-    only includes datasets with weights greater than 0
+                ...for all datasets with weight above 0
+                <DATASET'S ID AS STRING KEY>: object {
+                        'score':integer // score for that dataset, min 0 max 10000
+                        'rank':integer // this country's rank relative to other countries for this dataset only
+                        'percentile':integer // this countries score relative to the scores of all other countries in this dataset, 0% being the worst score, 100% being the best score
+                        'dataWasMissing': boolean // false if this country had data for this dataset, true if it didn't have data (in which case its score would have been calculated via the chosen missingDataHandlerMethod
+                }
         }
 }
 ```
