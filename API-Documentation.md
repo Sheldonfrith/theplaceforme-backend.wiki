@@ -176,6 +176,7 @@ Each dataset object has this format:
 ```
 {
         'id': required |integer // the id of the dataset
+        'category': required | string // the category this dataset belongs to, can use custom categories, will be used to output score-by-category in the final results
         'weight': required | integer // the weight this dataset should be given in the final ranking, if this is set to zero the dataset will be ignored
         'idealValue': currently(required | number) future( required if customScoreFunction null | number or boolean) 
 //^^ the value (within the min_value and max_value range for the dataset's data) that you prefer most, countries will be ranked by how closely their value for this dataset
