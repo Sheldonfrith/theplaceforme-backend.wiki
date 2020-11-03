@@ -191,6 +191,7 @@ Each dataset object has this format:
 ```
 Query Parameters:
 * 'empty_response' = boolean, default false // set this to true and the server will not calculate anything and will send a response without any country scores/rankings... used for saving 'Scores Inputs', see below
+* 'save', 'name', 'description', 'user_id' = all used only for saving '/scores POST' requests... see below ("To Save 'Scores Inputs'") for more information
 
 ##### Notes: 
 Send this endpoint your dataset value preferences, using metadata from '/datasets' GET, and it will respond with the scores and rankings for all countries based on the 'idealValue's or 'customScoreFunction's, and 'missingDataHandlerMethods' you provide.
@@ -230,7 +231,8 @@ This ^ is the whole point of the API right here... Have fun!
 ## Saving and Loading Saved '/scores POST' Requests
 
 ### To Save "Scores Inputs":
-The database automatically saves the request body of all requests sent to the '/scores POST' endpoint, these saved records are called "Scores Inputs". If you would like to make a request to that endpoint and prevent it from being saved set the 'save' query parameter (boolean with default of true) to =false. 
+The database automatically saves the request body of all requests sent to the '/scores POST' endpoint, these saved records are called "Scores Inputs". 
+If you would like to make a request to that endpoint and prevent it from being saved set the 'save' query parameter (boolean with default of true) to false. 
 
 The saved Scores Inputs object will always include the URL that the request came from, which helps us with statistics, security and can help you to narrow down results when trying to load Scores Inputs.
 
