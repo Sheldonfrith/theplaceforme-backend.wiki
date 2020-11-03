@@ -220,3 +220,26 @@ JSON Object with all keys corresponding to country 'alpha_three_code's (all coun
 ```
 ##### Notes:
 This ^ is the whole point of the API right here... Have fun!
+
+## Saving and Loading Saved '/scores POST' Requests
+
+### To Save:
+The database automatically saves the request body of all requests sent to the '/scores POST' endpoint. If you would like to make a request to that endpoint and prevent it from being saved set the 'save' query parameter (boolean with default of true) to =false. 
+If you want to access the saved request in the future you should give it an identifying name, description, and associated 'user_id' if your consuming application has multiple users. In order to do this add these query parameters to your request (only will work if 'save' parameter is true or not included): 
+* 'name='(string, less than 45 characters)
+* 'description='(string, less than 300 characters)
+* 'user_id='(string, less than 100 characters)
+
+
+
+
+### To Load:
+You can retrieve saved '/scores POST' requests by 'id','domain', 'name', or 'user_id'
+
+
+in order to save a questionaire/'scores input object' use query params in a regular /scores post request
+query params should be SaveInput: boolean default true (in order to keep stats about what things people are most interested in, what they want in a country), and emptyResponse: boolean default false, will not calculate or return any scores
+in order to retreive saved questionaire's/scores input objects... 
+
+in order to load a questionaire/'scores input object' send a get request to /scores with the id of the 'scores input object' includes query param noScores: boolean default false, which you can use to get the 'scores input object' alone, without the country rankings/scores that would normally be returned from /scores POST.
+return object is a list with two items. item [0] is the meta-info for the 'saved scores input' {id, created_at, domain, name, description}, item [1] is the 'saved scores input' json object (identical format to request body of /scores POST request), and item [2] is the calculated country scores (identical to the response body of /scores POST request).
