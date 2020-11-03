@@ -247,12 +247,15 @@ If you want to access the Scores Input in the future you should give it an ident
 ##### Type:
 GET with optional Query Parameters
 ##### Format:
-No Query Parameters:
+**No Query Parameters:**
+
 If you send a request with no parameters to '/scores GET' you will receive a list of all saved 'Scores Inputs' (filtered based on what your API Key (coming soon) is authorized to see). See the 'Response' section for exactly what you will receive. Use this to provide lists of saved requests to your users and to help find the correct Query Parameters needed to actually retrieve the 'Scores Inputs' object you want.
 
-With Query Parameters:
-Include one or more of the following parameters in the your request URL in order to retrieve the actual data for a specific 'Scores Inputs' object (see the 'response' section). NOTE: you can only retrieve a single Scores Inputs object at a time, the server will send the first one it finds that matches your query parameters.
-Query Params:
+**With Query Parameters:**
+
+Include one or more of the following parameters in the request URL in order to retrieve the actual data for a specific 'Scores Inputs' object (see the 'response' section). NOTE: you can only retrieve a single Scores Inputs object at a time, the server will send the first one it finds that matches your query parameters.
+
+**Query Params:**
 
 * 'no_scores' -> boolean (default false) // if this is set to true then the response by the server will only include the original '/scores POST' request body and not any country scores or rankings
 
@@ -269,7 +272,8 @@ If you send a request with multiple query params (not referring to 'no_scores' p
 ##### Type:
 JSON Body
 ##### Format:
-No Query Parameters:
+**No Query Parameters:**
+
 JSON list of objects [{},{},...] with each object holding the metadata for a single saved 'Scores Inputs' object.
 Object structure:
 ```
@@ -283,7 +287,8 @@ Object structure:
 }
 ```
 
-With Query Parameters:
+**With Query Parameters**:
+
 JSON list of 3 items. If 'no_scores' query param was set to 'true' then the last item in the list will be 'null', otherwise all items will be JSON objects. 
 * The first item (index 0) is an object holding the metadata for the saved 'Scores Inputs' object with the exact same format as each 'Scores Inputs' metadata object that would be received from a '/scores GET' request with no query params (see above).
 * The second item (index 1) is an object holding the actual 'Scores Inputs' object itself, which is exactly the same in content and format as the JSON body sent in the original request to '/scores POST'.
