@@ -236,7 +236,7 @@ If you would like to make a request to that endpoint and prevent it from being s
 
 If you are just trying to save, and don't care about the country scores/rankings right now please set the 'empty_response' query paramater to 'true' in your request to '/scores POST'.
 
-The saved Scores Inputs object will always include the URL that the request came from, which helps us with statistics, security and can help you to narrow down results when trying to load Scores Inputs.
+The saved Scores Input object will always include the URL that the request came from, which helps us with statistics, security and can help you to narrow down results when trying to load Scores Inputs.
 
 If you want to access the Scores Input in the future you should give it an identifying name, description, and associated 'user_id' if your consuming application has multiple users. In order to do this add these query parameters to your '/scores POST' request (only will work if 'save' parameter is true or not included): 
 * 'name='(string, less than 45 characters)
@@ -249,32 +249,31 @@ If you want to access the Scores Input in the future you should give it an ident
 ##### Type:
 GET with optional Query Parameters
 ##### Format:
-**No Query Parameters:**
+**Get List of Saved "Scores Inputs" with Metadata:**
 
-If you send a request with no parameters to '/scores GET' you will receive a list of all saved 'Scores Inputs' (filtered based on what your API Key (coming soon) is authorized to see). See the 'Response' section for exactly what you will receive. Use this to provide lists of saved requests to your users and to help find the correct Query Parameters needed to actually retrieve the 'Scores Inputs' object you want.
+If you send a request with *no parameters* to '/scores GET' you will receive a list of the metadata for ALL saved 'Scores Inputs' (filtered based on what your API Key (coming soon) is authorized to see). In most situations, though, you should use one or more query params ('domain', 'domain_includes', 'user_id', or 'name') to filter the list. See the 'Response' section for exactly what you will receive. 
 
-**With Query Parameters:**
+**Get Full Data and Scores for SINGLE Saved "Scores Input":**
 
-Include one or more of the following parameters in the request URL in order to retrieve the actual data for a specific 'Scores Inputs' object (see the 'response' section). NOTE: you can only retrieve a single Scores Inputs object at a time, the server will send the first one it finds that matches your query parameters.
+In order to get the full Scores Input metadata, original request body, and country scores/rankings (see 'response' section for details) you must specify a single Scores Input via the 'id' query param. If you just want to get the metadata and original request body you can set the 'no_scores' query param to 'true'.
 
 **Query Params:**
 
 * 'no_scores' -> boolean (default false) // if this is set to true then the response by the server will only include the original '/scores POST' request body and not any country scores or rankings
-
-* 'id' -> integer // if a 'Scores Inputs' record that matches the 'id' param is found all other params will be ignored
-* 'domain' -> string // will get first 'Scores Inputs' where 'domain' field exactly matches the provided string
-* 'domain_includes' -> string // will get first 'Scores Inputs' where 'domain' field includes the provided string
-* 'user_id' -> string // will get the first 'Scores Inputs' where 'user_id' field exactly matches the provided string
-* 'name'-> string // will get the first 'Scores Inputs' where 'name' field exactly matches the provided string
+* 'id' -> integer // if a 'Scores Inputs' record that matches the 'id' param is found all other search params will be ignored
+* 'domain' -> string // will get list of 'Scores Inputs' where 'domain' field exactly matches the provided string
+* 'domain_includes' -> string // will get list of 'Scores Inputs' where 'domain' field includes the provided string
+* 'user_id' -> string // will get list of 'Scores Inputs' where 'user_id' field exactly matches the provided string
+* 'name'-> string // will get list of 'Scores Inputs' where 'name' field exactly matches the provided string
 
 ##### How the server handles multiple query params when searching for saved 'Scores Inputs':
-If you send a request with multiple query params (not referring to 'no_scores' param which has no effect on how the server searches for saved 'Scores Inputs') the server will return the first 'Scores Inputs' that matches ALL of the provided params (except if an 'id' field match is found, in which case all other params are ignored). If no 'Scores Inputs' match ALL of the provided params the server will respond with an error message.
+If you send a request with multiple query params (excluding 'id' or 'no_scores', since they have no impact on filtering) the server will return a list with all Scores Inputs that match ALL of the provided query params. If no 'Scores Inputs' match ALL of the provided params the server will respond with an error message.
 
 #### Response:
 ##### Type:
 JSON Body
 ##### Format:
-**No Query Parameters:**
+**List Return (no valid 'id' provided):**
 
 JSON list of objects [{},{},...] with each object holding the metadata for a single saved 'Scores Inputs' object.
 Object structure:
@@ -289,7 +288,7 @@ Object structure:
 }
 ```
 
-**With Query Parameters**:
+**Single 'Scores Input' (valid 'id' provided)**:
 
 JSON list of 3 items. If 'no_scores' query param was set to 'true' then the last item in the list will be 'null', otherwise all items will be JSON objects. 
 * The first item (index 0) is an object holding the metadata for the saved 'Scores Inputs' object with the exact same format as each 'Scores Inputs' metadata object that would be received from a '/scores GET' request with no query params (see above).
