@@ -169,7 +169,7 @@ Available options (as of this edit); countries with missing data get scores acco
 '/scores' POST request
 #### Request:
 ##### Type:
-POST with JSON Body
+POST with JSON Body and optional Query Parameters
 ##### Format:
 JSON array containing object elements `[{},{},{}...]`. Each object element corresponds with a dataset in the database.
 Each dataset object has this format:
@@ -189,6 +189,9 @@ Each dataset object has this format:
         'normalizationPercentage': required | integer | between 0-100 inclusive // used to tell the server how much normalization to apply to each dataset before calculating the scores, which helps give better results with datasets that have extreme outliers
 }
 ```
+Query Parameters:
+* 'empty_response' = boolean, default false // set this to true and the server will not calculate anything and will send a response without any country scores/rankings... used for saving 'Scores Inputs', see below
+
 ##### Notes: 
 Send this endpoint your dataset value preferences, using metadata from '/datasets' GET, and it will respond with the scores and rankings for all countries based on the 'idealValue's or 'customScoreFunction's, and 'missingDataHandlerMethods' you provide.
 
@@ -218,29 +221,71 @@ JSON Object with all keys corresponding to country 'alpha_three_code's (all coun
         }
 }
 ```
+
+IF Query Parameter 'empty_response' = true then there will be no response body.
+
 ##### Notes:
 This ^ is the whole point of the API right here... Have fun!
 
 ## Saving and Loading Saved '/scores POST' Requests
 
-### To Save:
-The database automatically saves the request body of all requests sent to the '/scores POST' endpoint. If you would like to make a request to that endpoint and prevent it from being saved set the 'save' query parameter (boolean with default of true) to =false. 
-Whenever a request is saved the database also stores the URL that the request came from, which helps us with statistics, security and can help you to narrow down results when trying to load saved requests.
-If you want to access the saved request in the future you should give it an identifying name, description, and associated 'user_id' if your consuming application has multiple users. In order to do this add these query parameters to your request (only will work if 'save' parameter is true or not included): 
+### To Save "Scores Inputs":
+The database automatically saves the request body of all requests sent to the '/scores POST' endpoint, these saved records are called "Scores Inputs". If you would like to make a request to that endpoint and prevent it from being saved set the 'save' query parameter (boolean with default of true) to =false. 
+
+The saved Scores Inputs object will always include the URL that the request came from, which helps us with statistics, security and can help you to narrow down results when trying to load Scores Inputs.
+
+If you want to access the Scores Input in the future you should give it an identifying name, description, and associated 'user_id' if your consuming application has multiple users. In order to do this add these query parameters to your '/scores POST' request (only will work if 'save' parameter is true or not included): 
 * 'name='(string, less than 45 characters)
 * 'description='(string, less than 300 characters)
 * 'user_id='(string, less than 100 characters)
 
+### To Load "Scores Inputs":
+'/scores' GET request
+#### Request:
+##### Type:
+GET with optional Query Parameters
+##### Format:
+No Query Parameters:
+If you send a request with no parameters to '/scores GET' you will receive a list of all saved 'Scores Inputs' (filtered based on what your API Key (coming soon) is authorized to see). See the 'Response' section for exactly what you will receive. Use this to provide lists of saved requests to your users and to help find the correct Query Parameters needed to actually retrieve the 'Scores Inputs' object you want.
 
+With Query Parameters:
+Include one or more of the following parameters in the your request URL in order to retrieve the actual data for a specific 'Scores Inputs' object (see the 'response' section). NOTE: you can only retrieve a single Scores Inputs object at a time, the server will send the first one it finds that matches your query parameters.
+Query Params:
 
+* 'no_scores' -> boolean (default false) // if this is set to true then the response by the server will only include the original '/scores POST' request body and not any country scores or rankings
 
-### To Load:
-You can retrieve saved '/scores POST' requests by 'id','domain', 'name', or 'user_id'
+* 'id' -> integer // if a 'Scores Inputs' record that matches the 'id' param is found all other params will be ignored
+* 'domain' -> string // will get first 'Scores Inputs' where 'domain' field exactly matches the provided string
+* 'domainIncludes' -> string // will get first 'Scores Inputs' where 'domain' field includes the provided string
+* 'user_id' -> string // will get the first 'Scores Inputs' where 'user_id' field exactly matches the provided string
+* 'name'-> string // will get the first 'Scores Inputs' where 'name' field exactly matches the provided string
 
+##### How the server handles multiple query params when searching for saved 'Scores Inputs':
+If you send a request with multiple query params (not referring to 'no_scores' param which has no effect on how the server searches for saved 'Scores Inputs') the server will return the first 'Scores Inputs' that matches ALL of the provided params (except if an 'id' field match is found, in which case all other params are ignored). If no 'Scores Inputs' match ALL of the provided params the server will respond with an error message.
 
-in order to save a questionaire/'scores input object' use query params in a regular /scores post request
-query params should be SaveInput: boolean default true (in order to keep stats about what things people are most interested in, what they want in a country), and emptyResponse: boolean default false, will not calculate or return any scores
-in order to retreive saved questionaire's/scores input objects... 
+#### Response:
+##### Type:
+JSON Body
+##### Format:
+No Query Parameters:
+JSON list of objects [{},{},...] with each object holding the metadata for a single saved 'Scores Inputs' object.
+Object structure:
+```
+{
+        id: integer // unique among all saved 'Scores Inputs' in the database
+        created_at: timestamp // the exact time this 'Scores Inputs' object was put in the database
+        domain: string // the full domain name where the request to '/scores POST' came from for this 'Scores Inputs' object
+        name: string or null // name provided with the 'name' query param in the original '/scores POST' request
+        description: string or null // description provided with the 'description' query param in the original '/scores POST' request
+        user_id: string or null // user_id provided with the 'user_id' query param in the original '/scores POST' request
+}
+```
 
-in order to load a questionaire/'scores input object' send a get request to /scores with the id of the 'scores input object' includes query param noScores: boolean default false, which you can use to get the 'scores input object' alone, without the country rankings/scores that would normally be returned from /scores POST.
-return object is a list with two items. item [0] is the meta-info for the 'saved scores input' {id, created_at, domain, name, description}, item [1] is the 'saved scores input' json object (identical format to request body of /scores POST request), and item [2] is the calculated country scores (identical to the response body of /scores POST request).
+With Query Parameters:
+JSON list of 3 items. If 'no_scores' query param was set to 'true' then the last item in the list will be 'null', otherwise all items will be JSON objects. 
+* The first item (index 0) is an object holding the metadata for the saved 'Scores Inputs' object with the exact same format as each 'Scores Inputs' metadata object that would be received from a '/scores GET' request with no query params (see above).
+* The second item (index 1) is an object holding the actual 'Scores Inputs' object itself, which is exactly the same in content and format as the JSON body sent in the original request to '/scores POST'.
+* The third item (index 2) is either null (if 'no_scores' = true) or is an object with exactly the same format as the response body received from '/scores POST' requests.
+
+##### Notes:
+The country scores/rankings returned when requesting a single 'Scores Inputs' object (see 'With Query Parameters' third item, above) is freshly calculated, and so is not guaranteed to be the same as the original country scores/rankings object sent in the response to the original '/scores POST' request.
