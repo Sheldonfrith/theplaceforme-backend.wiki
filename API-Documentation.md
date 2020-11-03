@@ -261,7 +261,7 @@ Include one or more of the following parameters in the request URL in order to r
 
 * 'id' -> integer // if a 'Scores Inputs' record that matches the 'id' param is found all other params will be ignored
 * 'domain' -> string // will get first 'Scores Inputs' where 'domain' field exactly matches the provided string
-* 'domainIncludes' -> string // will get first 'Scores Inputs' where 'domain' field includes the provided string
+* 'domain_includes' -> string // will get first 'Scores Inputs' where 'domain' field includes the provided string
 * 'user_id' -> string // will get the first 'Scores Inputs' where 'user_id' field exactly matches the provided string
 * 'name'-> string // will get the first 'Scores Inputs' where 'name' field exactly matches the provided string
 
