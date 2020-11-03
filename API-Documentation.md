@@ -234,6 +234,8 @@ This ^ is the whole point of the API right here... Have fun!
 The database automatically saves the request body of all requests sent to the '/scores POST' endpoint, these saved records are called "Scores Inputs". 
 If you would like to make a request to that endpoint and prevent it from being saved set the 'save' query parameter (boolean with default of true) to false. 
 
+If you are just trying to save, and don't care about the country scores/rankings right now please set the 'empty_response' query paramater to 'true' in your request to '/scores POST'.
+
 The saved Scores Inputs object will always include the URL that the request came from, which helps us with statistics, security and can help you to narrow down results when trying to load Scores Inputs.
 
 If you want to access the Scores Input in the future you should give it an identifying name, description, and associated 'user_id' if your consuming application has multiple users. In order to do this add these query parameters to your '/scores POST' request (only will work if 'save' parameter is true or not included): 
