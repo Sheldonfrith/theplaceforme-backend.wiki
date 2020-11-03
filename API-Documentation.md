@@ -225,6 +225,7 @@ This ^ is the whole point of the API right here... Have fun!
 
 ### To Save:
 The database automatically saves the request body of all requests sent to the '/scores POST' endpoint. If you would like to make a request to that endpoint and prevent it from being saved set the 'save' query parameter (boolean with default of true) to =false. 
+Whenever a request is saved the database also stores the URL that the request came from, which helps us with statistics, security and can help you to narrow down results when trying to load saved requests.
 If you want to access the saved request in the future you should give it an identifying name, description, and associated 'user_id' if your consuming application has multiple users. In order to do this add these query parameters to your request (only will work if 'save' parameter is true or not included): 
 * 'name='(string, less than 45 characters)
 * 'description='(string, less than 300 characters)
